@@ -31,6 +31,7 @@ section{margin-top:44px}section>h2{margin-bottom:6px}section>h2+p{margin-bottom:
 .tag{display:inline-block;font-size:13px;font-weight:600;padding:2px 10px;border-radius:99px;background:#2c2515;color:var(--pale)}
 .ph{border-radius:14px;border:1px dashed #6b5a2c;background:linear-gradient(160deg,#1f1b12,#100f0d);display:grid;place-items:center;text-align:center;color:var(--soft);font-size:14px;padding:16px;overflow:hidden}
 img.ph{border:0;padding:0;object-fit:cover;width:100%}
+.soon{margin-top:32px;max-width:none;background:var(--gold);color:#120e03;border-radius:18px;padding:clamp(40px,8vw,88px) 20px;text-align:center;text-wrap:balance;font:700 clamp(36px,5.4vw,64px)/1.05 var(--head)}section>.soon{margin-top:0}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -109,8 +110,8 @@ main{padding:30px clamp(16px,3.4vw,48px) 60px;max-width:1180px;width:100%}
       <g transform="translate(311 172) rotate(-84)"><path d="M-25 0C-14-17 14-17 25 0 14 17-14 17-25 0Z" fill="#d9ae45"/><path d="M-25 0C-14 17 14 17 25 0 14 8-14 8-25 0Z" fill="#a67c22"/><path d="M-9-1H9M-5-5v8M0-5v8M5-5v8" stroke="#0a0a0a" stroke-width="2"/></g>
     </svg>
   </div>
-  <section><div class="row" style="justify-content:space-between;margin-bottom:8px"><h2>Coming up</h2><span class="tag sample">Sample schedule</span></div><div class="card" id="next" style="padding-block:6px"></div></section>
-  <section><h2>How booking works</h2><p class="soft">Every spot is confirmed by a coach, so you always know who you are meeting and where.</p>
+  <section><div class="row" style="justify-content:space-between;margin-bottom:8px"><h2 id="upT">Coming up</h2><span class="tag sample">Sample schedule</span></div><div class="card" id="next" style="padding-block:6px"></div></section>
+  <section id="how"><h2>How booking works</h2><p class="soft">Every spot is confirmed by a coach, so you always know who you are meeting and where.</p>
     <ol class="steps grid"><li class="card"><h3>Pick a date</h3><p class="soft">Choose a class from the calendar, or ask for a private session.</p></li><li class="card"><h3>Send your request</h3><p class="soft">Fill in a short form and send it to us by text or email.</p></li><li class="card"><h3>Get confirmed</h3><p class="soft">A coach replies to confirm your spot, the field and the cost.</p></li></ol></section>
   <section id="galleryBox" hidden><h2 style="margin-bottom:18px">From the field</h2><div class="grid" id="gallery"></div></section>
 </div>
@@ -188,11 +189,12 @@ const SITE={
   phone:"",                          // example "4255550100" turns on the Text button
   email:"",                          // turns on the Email button
   area:"Training location to be announced",
+  comingSoon:"Dates and Times Coming Soon!",   // shows this in place of classes, calendar and booking. Set to "" to bring them all back
   sampleSchedule:true                // set to false once the dates below are real
 };
 /* Photos: put the files in a folder called photos, then add the names, e.g. "photos/home.jpg" */
 const PHOTOS={
-  /* Home header: photos rotate in this order. pos moves the crop: left-right then up-down. */
+  /* Home header: photos rotate in this order. pos moves the crop: left-right then up-down. Other versions: throw-purple.jpg, throw.jpg */
   home:[
     {src:"photos/throw-bw.jpg",alt:"Quarterback releasing a pass at practice",pos:"50% 8%"},
     {src:"photos/huddle-bw.jpg",alt:"Coach drawing up a play in a basketball team huddle",pos:"53% 30%"}
@@ -359,6 +361,16 @@ for(const sp of ["fb","bb"]){
   q("copy").onclick=async()=>{try{await navigator.clipboard.writeText(q("msg").textContent);q("hint").textContent="Copied. Paste it into a text or email."}catch{q("hint").textContent="Copying is blocked here. Select the message above and copy it."}};
   ui[sp]={pick:k=>{q("s").value=k;reset()}};
 }
+
+/* Coming soon: one message in place of classes, calendar and booking */
+if(SITE.comingSoon){
+  const soonBox=`<p class="soon">${esc(SITE.comingSoon)}</p>`;
+  for(const sp of ["fb","bb"]){const root=$(`[data-sport=${sp}]`);
+    root.querySelectorAll("section,.jump,h1+.soft").forEach(e=>e.remove());
+    root.insertAdjacentHTML("beforeend",soonBox)}
+  const up=$("#next").parentElement;up.innerHTML=soonBox;
+  $("#how").hidden=true;$$(".rail .btn,[data-page=bio] [data-to]").forEach(e=>e.hidden=true);
+  $(".hero p").textContent="Football and basketball training for young athletes."}
 
 /* Pages */
 const pages=$$("[data-page]").map(p=>p.dataset.page);
