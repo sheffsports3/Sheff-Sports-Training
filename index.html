@@ -211,7 +211,7 @@ const SITE={
   phone:"",                          // example "4255550100" turns on the Text button
   email:"",                          // turns on the Email button
   area:"Training location to be announced",
-  reviewForm:"",                     // Formspree address, like "https://formspree.io/f/abcdwxyz". The review box is hidden on the live site until this is filled in
+  reviewForm:"https://formspree.io/f/mvkrreer",                     // Formspree address, like "https://formspree.io/f/abcdwxyz". The review box is hidden on the live site until this is filled in
   comingSoon:"Dates and Times Coming Soon!",   // shows this in place of classes, calendar and booking. Set to "" to bring them all back
   sampleSchedule:true                // set to false once the dates below are real
 };
@@ -405,7 +405,7 @@ $("#quotes").innerHTML=TESTIMONIALS.length?`<div class="quotes">${TESTIMONIALS.m
 $("#reviewBox").hidden=!SITE.reviewForm&&window.top===window;
 $("#stars").innerHTML=[5,4,3,2,1].map(n=>`<input type="radio" name="rating" id="r-${n}" value="${n} out of 5" required><label for="r-${n}" aria-label="${n} star${n>1?"s":""}">\u2605</label>`).join("");
 $("#review").onsubmit=async e=>{e.preventDefault();const f=e.target,b=$("#r-send"),n=$("#r-note");
-  if(!SITE.reviewForm){n.textContent="Preview only: this review was not sent.";return}
+  if(!SITE.reviewForm||window.top!==window){n.textContent="Preview only: this review was not sent. Use the live site to send one.";return}
   b.disabled=true;n.textContent="Sending...";
   try{const a=await fetch(SITE.reviewForm,{method:"POST",headers:{Accept:"application/json"},body:new FormData(f)});if(!a.ok)throw 0;
     f.hidden=true;const d=$("#r-done");d.hidden=false;d.focus()}
