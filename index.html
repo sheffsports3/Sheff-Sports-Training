@@ -183,8 +183,8 @@ label{display:grid;gap:5px;font-weight:600;font-size:15px}input,select,textarea{
 <style>
 .stars{border:0;padding:0;margin:0}.stars legend{font-weight:600;font-size:15px;padding:0}.stars>div{display:flex;flex-direction:row-reverse;justify-content:flex-end}.stars input{position:absolute;opacity:0;width:1px;min-height:1px;padding:0}.stars label{display:block;font-size:38px;line-height:46px;width:46px;text-align:center;color:#5a5242;cursor:pointer}.stars label:hover,.stars label:hover~label,.stars input:checked~label{color:var(--gold)}.stars input:focus-visible+label{outline:3px solid var(--pale);border-radius:8px}
 .ok{grid-template-columns:24px minmax(0,1fr);gap:12px;align-items:start;font-weight:400}.ok input{width:24px;min-height:24px;margin:0;accent-color:var(--gold)}
-.quotes{display:grid;gap:16px;margin-top:28px;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr))}
-.quotes figure{margin:0;display:flex;flex-direction:column;gap:20px;justify-content:space-between;padding:26px}.quotes blockquote{margin:0;font:600 clamp(20px,2.2vw,25px)/1.3 var(--head)}.quotes figcaption{color:var(--soft)}.quotes b{display:block;color:var(--pale)}
+.quotes{display:grid;gap:16px;align-items:start;margin-top:28px;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr))}
+.quotes figure{margin:0;display:flex;flex-direction:column;gap:20px;justify-content:space-between;padding:26px}.quotes blockquote{margin:0;font:600 clamp(20px,2.2vw,25px)/1.3 var(--head)}.quotes blockquote p{max-width:none}.quotes .full{display:grid;gap:14px}.quotes .full p:not(:first-child),.quotes .full~*{font:500 17px/1.6 var(--body)}.seemore{margin-top:14px;min-height:44px;padding:0;border:0;background:none;color:var(--pale);font:700 16px/1 var(--body);text-decoration:underline;text-underline-offset:4px;cursor:pointer}.quotes figcaption{color:var(--soft)}.quotes b{display:block;color:var(--pale)}
 </style>
 <div data-page="testimonials" hidden><h1>Testimonials and Reviews</h1><p class="soft" style="margin-top:10px">What athletes and families say about training with us.</p><div id="quotes"></div>
   <section id="reviewBox"><h2>Leave a review</h2><p class="soft">Worked with us? Tell us how it went.</p>
@@ -299,7 +299,16 @@ const BIO={name:"Jaden Sheffey",
 /* Testimonials: copy the example line, remove the two slashes at the front and put in real words. "Testimonials and Reviews Coming Soon!" shows until there is at least one. */
 const TESTIMONIALS=[
   // {quote:"Their words go here.",name:"First name",detail:"Parent of a football athlete"},
+  // For a long one with paragraphs, use quote:["First paragraph.","Second paragraph."]
   {quote:"Jaden worked with my son for a few months and we saw tremendous improvement in his throwing mechanics. Jaden broke down step-by-step areas of improvement and offered a highly customized plan that my son needed. Jaden goes beyond skill development but his knowledge of the position is top notch. We're grateful to continue to work with him.",name:"8th grade family",detail:"Woodinville Jr. Football"},
+  /* A long testimonial: one line per paragraph. Only the first two sentences show until someone clicks See more. */
+  {quote:[
+    "It gives me great pleasure to write this testimonial for Jaden. We have known Jaden and his family for about 4 years now as friends and he has been our sons’ coach individually for football and as their Select basketball team head coach.",
+    "We had a very positive experience when he was also coaching one of them as their Select basketball coach. We had found him to be patient in his teaching, always focusing on fundamentals, making sure their form development was emphasized from a young age, being fair with them and encouraging his players to stay positive regardless of the results. His strong faith in Christ was also evident in his dedication to his players and wanting them to not only be the best they could be on the court but also in their lives at home and at school. His becoming Cedar Park Christian’s Varsity Basketball head coach was a natural outcome of these character, coaching and mentoring abilities.",
+    "As my younger boys started their 7th and 8th grades, I thought it would be beneficial if they received more one on one training at their positions of choice for football (QB and TE/WR) outside of their normal football season. My older boy who was playing high school football at Woodinville where Jaden was helping with the freshman, JV and Varsity teams, immediately suggested Jaden and we very easily settled on him based on our prior interactions, his knowledge and experience with those positions and success at high school and college. His pricing for the training sessions is very reasonable, and he commits to his availability and schedule. His focus on the fundamentals first has helped both my boys develop their footwork in their respective positions and the difference was evident in their play this football season especially for the one playing the quarterback position. His footwork both in the pocket, moving and throwing on the move looked so much cleaner this season. He says Jaden has a ‘nice, friendly and patient’ way of explaining concepts and selecting the right decisions in various situations. My 8th grader ended up playing defensive end this year for his team but his understanding of various routes and focusing on running them precisely over the multiple training sessions have given him a better understanding of the position and its requirements. His goal is to keep getting better at the receiver position under Jaden’s coaching so he can be more than ready to play that position starting his freshman year.",
+    "Jaden always has a small, fun competitive activity at the end of the session so the boys can relax after an intensive session. As he is very engaging and has an easy manner, the boys look forward to their sessions with him, but at the same time he holds them accountable and makes sure they understand and can demonstrate clearly before he moves on to the next activity.",
+    "We would highly recommend Jaden if you were looking for an experienced coach to develop not just your son’s football and basketball skills but also his understanding of the game and what you also get is a great mentor who was in your son’s shoes not that far back."
+  ],name:"8th grade family",detail:"CPC Jr. Football"},
 ];
 /* ===================== End of the part you edit ===================== */
 {
@@ -404,7 +413,12 @@ if(SITE.comingSoon){
   $("#how").hidden=true;$$(".rail .btn,[data-page=bio] [data-to]").forEach(e=>e.hidden=true);
   $(".hero p").textContent="Football and basketball training for young athletes."}
 
-$("#quotes").innerHTML=TESTIMONIALS.length?`<div class="quotes">${TESTIMONIALS.map(t=>`<figure class="card"><blockquote>\u201c${esc(t.quote)}\u201d</blockquote><figcaption><b>${esc(t.name)}</b>${esc(t.detail||"")}</figcaption></figure>`).join("")}</div>`:'<p class="soon">Testimonials and Reviews Coming Soon!</p>';
+$("#quotes").innerHTML=TESTIMONIALS.length?`<div class="quotes">${TESTIMONIALS.map((t,n)=>{
+  const ps=[].concat(t.quote),all=ps.join(" "),cut=(all.match(/^(.+?[.!?][\u2019"]?\s+){2}/)||[""])[0].trim(),long=ps.length>1||all.length>420;
+  const full=ps.map((p,k)=>`<p>${k?"":"\u201c"}${esc(p)}${k===ps.length-1?"\u201d":""}</p>`).join("");
+  return`<figure class="card"><blockquote>${long&&cut?`<p class="cut">\u201c${esc(cut)}</p><div class="full" id="q-${n}" hidden>${full}</div><button class="seemore" aria-expanded="false" aria-controls="q-${n}">See more</button>`:full}</blockquote><figcaption><b>${esc(t.name)}</b>${esc(t.detail||"")}</figcaption></figure>`}).join("")}</div>`:'<p class="soon">Testimonials and Reviews Coming Soon!</p>';
+$("#quotes").onclick=e=>{const b=e.target.closest(".seemore");if(!b)return;const open=b.getAttribute("aria-expanded")!=="true",q=b.parentElement;
+  q.querySelector(".full").hidden=!open;q.querySelector(".cut").hidden=open;b.setAttribute("aria-expanded",open);b.textContent=open?"See less":"See more";if(!open)q.closest("figure").scrollIntoView({block:"nearest"})};
 
 /* Review box: sends each review to the coach's inbox. Nothing is posted automatically. */
 $("#reviewBox").hidden=!SITE.reviewForm&&window.top===window;
