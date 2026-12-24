@@ -159,7 +159,7 @@ label{display:grid;gap:5px;font-weight:600;font-size:15px}input,select,textarea{
 <div data-page="basketball" data-sport="bb" hidden></div>
 
 <!-- ===================== TEAM ===================== -->
-<style>.mem{padding:0;overflow:hidden}.mem>:last-child{padding:18px 20px;display:grid;gap:6px}.mem .ph{border-radius:0;object-position:50% 12%}</style>
+<style>.mem{padding:0;overflow:hidden}.mem>:last-child{padding:18px 20px;display:grid;gap:6px}.mem .ph{border-radius:0;object-position:50% 12%}.hl{margin:6px 0 0;padding-left:20px;display:grid;gap:6px;font-size:15px}.hl li::marker{color:var(--gold)}</style>
 <div data-page="team" hidden><h1>Meet the team</h1><p class="soft" style="margin-top:10px">The coaches your athlete will work with.</p><section style="margin-top:28px"><div class="grid" id="team"></div></section></div>
 
 <!-- ===================== BIO ===================== -->
@@ -278,8 +278,14 @@ const PLAN={
 };
 const TEAM=[
   {name:"Jaden Sheffey",role:"Head coach",text:"Head varsity basketball coach at Cedar Park Christian and quarterbacks coach at Woodinville High School. Former college quarterback at George Fox and Washington.",photo:"photos/headshot.jpg",bio:true},
-  {name:"Coach name",role:"Assistant coach",text:"Short introduction to come.",photo:""},
-  {name:"Coach name",role:"Assistant coach",text:"Short introduction to come.",photo:""}
+  {name:"Veronica Sheffey",role:"Women's basketball",text:"Former college guard at TCU, San Diego State and the University of San Diego, from Woodinville.",photo:"photos/veronica.jpg",list:[
+    "Helped TCU reach the NCAA Elite Eight (2026)",
+    "Mountain West Tournament MVP and All Mountain West at San Diego State (2025), leading the Aztecs to their first NCAA Tournament in 13 seasons",
+    "San Diego State's leading scorer, starting all 35 games",
+    "All WCC Second Team at San Diego (2023-24)",
+    "WIAA 4A State Player of the Year (2022), leading Woodinville to its first state title as tournament MVP",
+    "More than 1,000 career points at Woodinville"
+  ]}
 ];
 const BIO={name:"Jaden Sheffey",
   text:[
@@ -344,7 +350,7 @@ if(PHOTOS.home.length){
 if(PHOTOS.gallery.length){$("#galleryBox").hidden=false;$("#gallery").innerHTML=PHOTOS.gallery.map(p=>pic(p.src,p.alt,"240px")).join("")}
 
 $("#next").innerHTML=next.slice(0,5).map(e=>`<div class="up"><time datetime="${e.date}"><small>${F(e.date,{month:"short"})}</small>${F(e.date,{day:"numeric"})}</time><div><h3>${esc(e.title)}</h3><p class="soft small">${F(e.date,{weekday:"long"})}, ${T(e.start)} to ${T(e.end)} · ${SPORT[e.sport]} · ${esc(svc(e.id).who)}</p></div><button class="btn" data-pick="${e.key}" aria-label="Book ${esc(e.title)}, ${long(e.date)}">Book</button></div>`).join("")||`<p style="padding:16px 0">New dates are on the way. You can still request a private session.</p>`;
-$("#team").innerHTML=TEAM.map(m=>`<div class="card mem">${pic(m.photo,m.photo?m.name:"Coach photo","260px")}<div><h3>${esc(m.name)}</h3><span style="color:var(--pale);font-weight:600">${esc(m.role)}</span><p class="soft">${esc(m.text)}</p>${m.bio?'<a href="#bio">Read the full bio</a>':""}</div></div>`).join("");
+$("#team").innerHTML=TEAM.filter(m=>m.name!=="Coach name").map(m=>`<div class="card mem">${pic(m.photo,m.photo?m.name:"Coach photo","260px")}<div><h3>${esc(m.name)}</h3><span style="color:var(--pale);font-weight:600">${esc(m.role)}</span><p class="soft">${esc(m.text)}</p>${m.list?`<ul class="hl">${m.list.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}${m.bio?'<a href="#bio">Read the full bio</a>':""}</div></div>`).join("");
 $("#bioName").textContent=BIO.name;$("#bioText").innerHTML=BIO.text.map(t=>`<p>${esc(t)}</p>`).join("");
 $("#statT").textContent=BIO.statsTitle;$("#stats").innerHTML=BIO.stats.map(f=>`<div><b>${esc(f[0])}</b>${esc(f[1])}</div>`).join("");
 $("#path").innerHTML=BIO.path.map(f=>`<li><b>${esc(f[0])}</b><div><h3>${esc(f[1])}</h3><p class="soft">${esc(f[2])}</p></div></li>`).join("");
