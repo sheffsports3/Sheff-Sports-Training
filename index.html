@@ -278,7 +278,7 @@ const PLAN={
 };
 const TEAM=[
   {name:"Jaden Sheffey",role:"Head coach",text:"Head varsity basketball coach at Cedar Park Christian and quarterbacks coach at Woodinville High School. Former college quarterback at George Fox and Washington.",photo:"photos/headshot.jpg",bio:true},
-  {name:"Veronica Sheffey",role:"Women's basketball",text:"Currently a graduate assistant coach at Southern Illinois University Edwardsville (SIUE). Former college guard at TCU, San Diego State and the University of San Diego, from Woodinville.",photo:"photos/veronica.jpg",list:[
+  {name:"Veronica Sheffey",role:"Women's basketball",text:"Currently a graduate assistant coach at Southern Illinois University Edwardsville (SIUE). Former college guard at TCU, San Diego State and the University of San Diego, from Woodinville.",photo:"photos/veronica.jpg",pos:"50% 30%",list:[
     "Helped TCU reach the NCAA Elite Eight (2026)",
     "Mountain West Tournament MVP and All Mountain West at San Diego State (2025), leading the Aztecs to their first NCAA Tournament in 13 seasons",
     "San Diego State's leading scorer, starting all 35 games",
@@ -350,7 +350,7 @@ if(PHOTOS.home.length){
 if(PHOTOS.gallery.length){$("#galleryBox").hidden=false;$("#gallery").innerHTML=PHOTOS.gallery.map(p=>pic(p.src,p.alt,"240px")).join("")}
 
 $("#next").innerHTML=next.slice(0,5).map(e=>`<div class="up"><time datetime="${e.date}"><small>${F(e.date,{month:"short"})}</small>${F(e.date,{day:"numeric"})}</time><div><h3>${esc(e.title)}</h3><p class="soft small">${F(e.date,{weekday:"long"})}, ${T(e.start)} to ${T(e.end)} · ${SPORT[e.sport]} · ${esc(svc(e.id).who)}</p></div><button class="btn" data-pick="${e.key}" aria-label="Book ${esc(e.title)}, ${long(e.date)}">Book</button></div>`).join("")||`<p style="padding:16px 0">New dates are on the way. You can still request a private session.</p>`;
-$("#team").innerHTML=TEAM.filter(m=>m.name!=="Coach name").map(m=>`<div class="card mem">${pic(m.photo,m.photo?m.name:"Coach photo","260px")}<div><h3>${esc(m.name)}</h3><span style="color:var(--pale);font-weight:600">${esc(m.role)}</span><p class="soft">${esc(m.text)}</p>${m.list?`<ul class="hl">${m.list.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}${m.bio?'<a href="#bio">Read the full bio</a>':""}</div></div>`).join("");
+$("#team").innerHTML=TEAM.filter(m=>m.name!=="Coach name").map(m=>`<div class="card mem">${pic(m.photo,m.photo?m.name:"Coach photo","260px"+(m.pos?";object-position:"+m.pos:""))}<div><h3>${esc(m.name)}</h3><span style="color:var(--pale);font-weight:600">${esc(m.role)}</span><p class="soft">${esc(m.text)}</p>${m.list?`<ul class="hl">${m.list.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}${m.bio?'<a href="#bio">Read the full bio</a>':""}</div></div>`).join("");
 $("#bioName").textContent=BIO.name;$("#bioText").innerHTML=BIO.text.map(t=>`<p>${esc(t)}</p>`).join("");
 $("#statT").textContent=BIO.statsTitle;$("#stats").innerHTML=BIO.stats.map(f=>`<div><b>${esc(f[0])}</b>${esc(f[1])}</div>`).join("");
 $("#path").innerHTML=BIO.path.map(f=>`<li><b>${esc(f[0])}</b><div><h3>${esc(f[1])}</h3><p class="soft">${esc(f[2])}</p></div></li>`).join("");
